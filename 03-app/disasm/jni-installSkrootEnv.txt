@@ -1,0 +1,91 @@
+# range 0xbef24 .. 0xbf080  (87 instructions)
+# source: llvm-objdump -d --no-show-raw-insn libpermissionmanager.so (SKRoot Pro 4.2.3)
+# note: addresses are file offsets == vaddr offsets relative to the .so load base
+
+  000bef24:  sub	sp, sp, #0x1c0
+  000bef28:  stp	x29, x30, [sp, #0x160]
+  000bef2c:  stp	x28, x27, [sp, #0x170]
+  000bef30:  stp	x26, x25, [sp, #0x180]
+  000bef34:  stp	x24, x23, [sp, #0x190]
+  000bef38:  stp	x22, x21, [sp, #0x1a0]
+  000bef3c:  stp	x20, x19, [sp, #0x1b0]
+  000bef40:  add	x29, sp, #0x160
+  000bef44:  mrs	x26, TPIDR_EL0
+  000bef48:  mov	x1, x2
+  000bef4c:  ldr	x8, [x26, #0x28]
+  000bef50:  mov	x21, x0
+  000bef54:  add	x19, sp, #0x20
+  000bef58:  stur	x8, [x29, #-0x10]
+  000bef5c:  add	x8, sp, #0x20
+  000bef60:  bl	0xbf1f8 <Java_com_linux_permissionmanager_bridge_NativeBridge_installSkrootEnv+0x2d4>
+  000bef64:  ldrb	w8, [sp, #0x20]
+  000bef68:  orr	x10, x19, #0x1
+  000bef6c:  ldr	x9, [sp, #0x30]
+  000bef70:  tst	w8, #0x1
+  000bef74:  csel	x0, x10, x9, eq
+  000bef78:  bl	0x171b24 <__emutls_get_address+0x1a5ec>
+  000bef7c:  adrp	x27, 0x1ae000 <_ZTV12CivetHandler+0x60>
+  000bef80:  adrp	x8, 0x1ae000 <_ZTV12CivetHandler+0x60>
+  000bef84:  add	x24, sp, #0x38
+  000bef88:  mov	x22, x0
+  000bef8c:  add	x19, x24, #0x80
+  000bef90:  add	x20, x24, #0x18
+  000bef94:  ldr	x27, [x27, #0x488]
+  000bef98:  ldr	x8, [x8, #0x490]
+  000bef9c:  add	x23, x27, #0x40
+  000befa0:  add	x9, x8, #0x40
+  000befa4:  add	x8, x8, #0x18
+  000befa8:  stp	xzr, x23, [sp, #0x40]
+  000befac:  str	x9, [sp, #0xb8]
+  000befb0:  str	x8, [sp, #0x38]
+  000befb4:  mov	x0, x19
+  000befb8:  mov	x1, x20
+  000befbc:  bl	0x1a1140 <_ZNSt6__ndk18ios_base4initEPv@plt>
+  000befc0:  mov	w8, #-0x1               // =-1
+  000befc4:  add	x9, x27, #0x68
+  000befc8:  add	x10, x27, #0x18
+  000befcc:  str	xzr, [sp, #0x140]
+  000befd0:  str	x23, [sp, #0x48]
+  000befd4:  str	w8, [sp, #0x148]
+  000befd8:  str	x9, [sp, #0xb8]
+  000befdc:  str	x10, [sp, #0x38]
+  000befe0:  mov	x0, x20
+  000befe4:  bl	0x1a1150 <_ZNSt6__ndk115basic_streambufIcNS_11char_traitsIcEEEC2Ev@plt>
+  000befe8:  adrp	x28, 0x1ae000 <_ZTV12CivetHandler+0x60>
+  000befec:  mov	w9, #0x18               // =24
+  000beff0:  movi	v0.2d, #0000000000000000
+  000beff4:  add	x23, x24, #0x10
+  000beff8:  ldr	x28, [x28, #0x458]
+  000beffc:  str	w9, [sp, #0xb0]
+  000bf000:  stur	q0, [x24, #0x58]
+  000bf004:  add	x8, x28, #0x10
+  000bf008:  stur	q0, [x24, #0x68]
+  000bf00c:  str	x8, [sp, #0x50]
+  000bf010:  adrp	x1, 0x64000
+  000bf014:  add	x1, x1, #0x5b6
+  000bf018:  mov	x0, x23
+  000bf01c:  mov	w2, #0x1c               // =28
+  000bf020:  bl	0xba80c <_Z22print_proc_self_cgroupPKc+0x72c>
+  000bf024:  mov	x24, x0
+  000bf028:  add	x8, sp, #0x8
+  000bf02c:  mov	x0, x22
+  000bf030:  add	x25, sp, #0x8
+  000bf034:  bl	0xbf2dc <Java_com_linux_permissionmanager_bridge_NativeBridge_installSkrootEnv+0x3b8>
+  000bf038:  ldrb	w8, [sp, #0x8]
+  000bf03c:  orr	x10, x25, #0x1
+  000bf040:  ldr	x9, [sp, #0x18]
+  000bf044:  tst	w8, #0x1
+  000bf048:  csel	x25, x10, x9, eq
+  000bf04c:  mov	x0, x25
+  000bf050:  bl	0x1a0e70 <strlen@plt>
+  000bf054:  mov	x2, x0
+  000bf058:  mov	x0, x24
+  000bf05c:  mov	x1, x25
+  000bf060:  bl	0xba80c <_Z22print_proc_self_cgroupPKc+0x72c>
+  000bf064:  ldrb	w8, [sp, #0x8]
+  000bf068:  tbz	w8, #0x0, 0xbf074 <Java_com_linux_permissionmanager_bridge_NativeBridge_installSkrootEnv+0x150>
+  000bf06c:  ldr	x0, [sp, #0x18]
+  000bf070:  bl	0x1a0e30 <_ZdlPv@plt>
+  000bf074:  cbnz	x22, 0xbf08c <Java_com_linux_permissionmanager_bridge_NativeBridge_installSkrootEnv+0x168>
+  000bf078:  adrp	x1, 0x60000
+  000bf07c:  add	x1, x1, #0xbfd

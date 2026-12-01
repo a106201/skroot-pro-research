@@ -1,0 +1,194 @@
+# range 0x183848 .. 0x183b40  (190 instructions)
+# source: llvm-objdump -d --no-show-raw-insn libpermissionmanager.so (SKRoot Pro 4.2.3)
+# note: addresses are file offsets == vaddr offsets relative to the .so load base
+
+  00183848:  sub	sp, sp, #0x170
+  0018384c:  str	d8, [sp, #0x110]
+  00183850:  stp	x29, x30, [sp, #0x120]
+  00183854:  stp	x28, x25, [sp, #0x130]
+  00183858:  stp	x24, x23, [sp, #0x140]
+  0018385c:  stp	x22, x21, [sp, #0x150]
+  00183860:  stp	x20, x19, [sp, #0x160]
+  00183864:  add	x29, sp, #0x120
+  00183868:  mov	w19, w1
+  0018386c:  mov	x20, x0
+  00183870:  add	x0, sp, #0x80
+  00183874:  mov	w1, wzr
+  00183878:  mov	w22, w2
+  0018387c:  bl	0x17ea90 <__emutls_get_address+0x27558>
+  00183880:  ldr	w23, [x20]
+  00183884:  add	x8, sp, #0x60
+  00183888:  bl	0x183bd0 <__emutls_get_address+0x2c698>
+  0018388c:  ldr	x21, [sp, #0x78]
+  00183890:  mov	x0, x21
+  00183894:  bl	0x162f3c <__emutls_get_address+0xba04>
+  00183898:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  0018389c:  add	x8, x8, #0x650
+  001838a0:  ldr	q0, [x8]
+  001838a4:  str	q0, [sp, #0x50]
+  001838a8:  add	x1, sp, #0x50
+  001838ac:  mov	x0, x21
+  001838b0:  bl	0x15d438 <__emutls_get_address+0x5f00>
+  001838b4:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  001838b8:  stp	wzr, w19, [sp, #0x18]
+  001838bc:  ldr	d8, [x8, #0x828]
+  001838c0:  str	d8, [sp, #0x10]
+  001838c4:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  001838c8:  adrp	x5, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  001838cc:  add	x5, x5, #0xdc4
+  001838d0:  add	x4, x5, #0x20
+  001838d4:  adrp	x2, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  001838d8:  add	x2, x2, #0x9c4
+  001838dc:  add	x3, sp, #0x10
+  001838e0:  mov	x0, x21
+  001838e4:  mov	w1, #0x9a               // =154
+  001838e8:  blr	x8
+  001838ec:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  001838f0:  ldr	d0, [x8, #0x730]
+  001838f4:  asr	w8, w23, #31
+  001838f8:  str	d0, [sp, #0x10]
+  001838fc:  stp	w23, w8, [sp, #0x18]
+  00183900:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  00183904:  adrp	x2, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  00183908:  add	x2, x2, #0x9c4
+  0018390c:  adrp	x23, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  00183910:  add	x23, x23, #0xdc4
+  00183914:  add	x4, sp, #0x10
+  00183918:  mov	x0, x21
+  0018391c:  mov	w1, #0x3                // =3
+  00183920:  mov	x3, x2
+  00183924:  bl	0x184454 <__emutls_get_address+0x2cf1c>
+  00183928:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  0018392c:  ldr	q0, [x8, #0x530]
+  00183930:  stp	q0, q0, [sp]
+  00183934:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  00183938:  add	x24, x23, #0x20
+  0018393c:  bl	0x1843a0 <__emutls_get_address+0x2ce68>
+  00183940:  ldr	q0, [sp]
+  00183944:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  00183948:  bl	0x1843a0 <__emutls_get_address+0x2ce68>
+  0018394c:  ldr	q0, [sp]
+  00183950:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  00183954:  add	x24, x23, #0x20
+  00183958:  bl	0x1843a0 <__emutls_get_address+0x2ce68>
+  0018395c:  ldr	q0, [sp]
+  00183960:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  00183964:  bl	0x1843a0 <__emutls_get_address+0x2ce68>
+  00183968:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  0018396c:  ldr	q0, [x8, #0x680]
+  00183970:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  00183974:  add	x4, x23, #0x20
+  00183978:  adrp	x2, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  0018397c:  add	x2, x2, #0x9e4
+  00183980:  add	x3, sp, #0x10
+  00183984:  mov	x0, x21
+  00183988:  mov	w1, #0x146              // =326
+  0018398c:  bl	0x184454 <__emutls_get_address+0x2cf1c>
+  00183990:  bl	0x15e168 <__emutls_get_address+0x6c30>
+  00183994:  tbz	w0, #0x0, 0x1839e0 <__emutls_get_address+0x2c4a8>
+  00183998:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  0018399c:  ldr	q0, [x8, #0x350]
+  001839a0:  stp	q0, q0, [sp]
+  001839a4:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  001839a8:  add	x24, x23, #0x20
+  001839ac:  bl	0x184488 <__emutls_get_address+0x2cf50>
+  001839b0:  bl	0x1843f8 <__emutls_get_address+0x2cec0>
+  001839b4:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  001839b8:  ldr	q0, [x8, #0x340]
+  001839bc:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  001839c0:  bl	0x1844a0 <__emutls_get_address+0x2cf68>
+  001839c4:  bl	0x1843f8 <__emutls_get_address+0x2cec0>
+  001839c8:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  001839cc:  bl	0x184404 <__emutls_get_address+0x2cecc>
+  001839d0:  ldr	q0, [sp]
+  001839d4:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  001839d8:  bl	0x18442c <__emutls_get_address+0x2cef4>
+  001839dc:  b	0x183a80 <__emutls_get_address+0x2c548>
+  001839e0:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  001839e4:  ldr	q0, [x8, #0x190]
+  001839e8:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  001839ec:  add	x4, x23, #0x20
+  001839f0:  adrp	x2, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  001839f4:  add	x2, x2, #0x9f4
+  001839f8:  add	x3, sp, #0x10
+  001839fc:  mov	x0, x21
+  00183a00:  mov	w1, #0xf8               // =248
+  00183a04:  bl	0x184454 <__emutls_get_address+0x2cf1c>
+  00183a08:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  00183a0c:  ldr	q0, [x8, #0x3f0]
+  00183a10:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  00183a14:  adrp	x2, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  00183a18:  add	x2, x2, #0x9f4
+  00183a1c:  adrp	x24, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  00183a20:  add	x24, x24, #0xdc4
+  00183a24:  add	x4, sp, #0x10
+  00183a28:  mov	x0, x21
+  00183a2c:  mov	w1, #0x8                // =8
+  00183a30:  mov	x3, x2
+  00183a34:  mov	x5, x24
+  00183a38:  blr	x8
+  00183a3c:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  00183a40:  ldr	q0, [x8, #0x6d0]
+  00183a44:  stp	q0, q0, [sp]
+  00183a48:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  00183a4c:  add	x25, x24, #0x20
+  00183a50:  bl	0x184488 <__emutls_get_address+0x2cf50>
+  00183a54:  bl	0x1844c4 <__emutls_get_address+0x2cf8c>
+  00183a58:  adrp	x8, 0x68000 <_ZTSNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE+0x13c>
+  00183a5c:  ldr	q0, [x8, #0x340]
+  00183a60:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  00183a64:  bl	0x1844a0 <__emutls_get_address+0x2cf68>
+  00183a68:  bl	0x1844c4 <__emutls_get_address+0x2cf8c>
+  00183a6c:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  00183a70:  bl	0x184404 <__emutls_get_address+0x2cecc>
+  00183a74:  ldr	q0, [sp]
+  00183a78:  bl	0x1843dc <__emutls_get_address+0x2cea4>
+  00183a7c:  bl	0x18442c <__emutls_get_address+0x2cef4>
+  00183a80:  str	d8, [sp, #0x10]
+  00183a84:  stp	wzr, w22, [sp, #0x18]
+  00183a88:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  00183a8c:  add	x4, x23, #0x20
+  00183a90:  adrp	x2, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  00183a94:  add	x2, x2, #0x9e4
+  00183a98:  add	x3, sp, #0x10
+  00183a9c:  mov	x0, x21
+  00183aa0:  mov	w1, #0x146              // =326
+  00183aa4:  bl	0x184454 <__emutls_get_address+0x2cf1c>
+  00183aa8:  mov	x0, x21
+  00183aac:  bl	0x1635f8 <__emutls_get_address+0xc0c0>
+  00183ab0:  add	x8, sp, #0x38
+  00183ab4:  mov	x0, x21
+  00183ab8:  bl	0x183d10 <__emutls_get_address+0x2c7d8>
+  00183abc:  stur	xzr, [x29, #-0x8]
+  00183ac0:  add	x0, sp, #0x38
+  00183ac4:  sub	x1, x29, #0x8
+  00183ac8:  bl	0x15cb0c <__emutls_get_address+0x55d4>
+  00183acc:  mov	x21, x0
+  00183ad0:  cbnz	x0, 0x183b0c <__emutls_get_address+0x2c5d4>
+  00183ad4:  mov	w0, wzr
+  00183ad8:  mov	w1, wzr
+  00183adc:  bl	0x162b78 <__emutls_get_address+0xb640>
+  00183ae0:  mov	x21, x0
+  00183ae4:  cbnz	x0, 0x183b0c <__emutls_get_address+0x2c5d4>
+  00183ae8:  bl	0x15bf54 <__emutls_get_address+0x4a1c>
+  00183aec:  stp	x0, x0, [sp, #0x28]
+  00183af0:  stp	x0, x0, [sp, #0x18]
+  00183af4:  str	x0, [sp, #0x10]
+  00183af8:  add	x1, sp, #0x10
+  00183afc:  mov	x0, x20
+  00183b00:  mov	w2, w19
+  00183b04:  bl	0x183d54 <__emutls_get_address+0x2c81c>
+  00183b08:  mov	x21, x0
+  00183b0c:  add	x0, sp, #0x38
+  00183b10:  bl	0x15cb24 <__emutls_get_address+0x55ec>
+  00183b14:  add	x0, sp, #0x60
+  00183b18:  bl	0x183fa4 <__emutls_get_address+0x2ca6c>
+  00183b1c:  add	x0, sp, #0x80
+  00183b20:  bl	0x17ecc8 <__emutls_get_address+0x27790>
+  00183b24:  mov	x0, x21
+  00183b28:  ldr	d8, [sp, #0x110]
+  00183b2c:  ldp	x20, x19, [sp, #0x160]
+  00183b30:  ldp	x22, x21, [sp, #0x150]
+  00183b34:  ldp	x24, x23, [sp, #0x140]
+  00183b38:  ldp	x28, x25, [sp, #0x130]
+  00183b3c:  ldp	x29, x30, [sp, #0x120]

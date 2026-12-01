@@ -1,0 +1,24 @@
+# range 0x183a80 .. 0x183ad0  (20 instructions)
+# source: llvm-objdump -d --no-show-raw-insn libpermissionmanager.so (SKRoot Pro 4.2.3)
+# note: addresses are file offsets == vaddr offsets relative to the .so load base
+
+  00183a80:  str	d8, [sp, #0x10]
+  00183a84:  stp	wzr, w22, [sp, #0x18]
+  00183a88:  bl	0x1843ec <__emutls_get_address+0x2ceb4>
+  00183a8c:  add	x4, x23, #0x20
+  00183a90:  adrp	x2, 0x70000 <_ZTSNSt6__ndk117bad_function_callE+0x2efc>
+  00183a94:  add	x2, x2, #0x9e4
+  00183a98:  add	x3, sp, #0x10
+  00183a9c:  mov	x0, x21
+  00183aa0:  mov	w1, #0x146              // =326
+  00183aa4:  bl	0x184454 <__emutls_get_address+0x2cf1c>
+  00183aa8:  mov	x0, x21
+  00183aac:  bl	0x1635f8 <__emutls_get_address+0xc0c0>
+  00183ab0:  add	x8, sp, #0x38
+  00183ab4:  mov	x0, x21
+  00183ab8:  bl	0x183d10 <__emutls_get_address+0x2c7d8>
+  00183abc:  stur	xzr, [x29, #-0x8]
+  00183ac0:  add	x0, sp, #0x38
+  00183ac4:  sub	x1, x29, #0x8
+  00183ac8:  bl	0x15cb0c <__emutls_get_address+0x55d4>
+  00183acc:  mov	x21, x0

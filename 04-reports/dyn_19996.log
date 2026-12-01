@@ -1,0 +1,317 @@
+# dyn_19996.log  -  SKRoot Pro 4.2.3 / com.linux.permissionmanager (-19996 = ERR_MODULE_ASM) 动态取证
+# 目标: 找出点『安装SKRoot环境』时产生 -19996 的那一次调用; 设备 923Q7DVA2273Z; lib=libpermissionmanager.so
+
+===== [A] 父进程侧 (dyn_probe.js, pid 9608) : 0x171b24 -> fork -> 0x1719cc -> read(fd) 8B -> ret -19996 =====
+[  0.179] SPAWNED 9608
+[  0.206] S[main/9608] {"hooked_dl": "android_dlopen_ext"}
+[  0.207] S[main/9608] {"hooked_dl": "dlopen"}
+[  0.208] MAIN_LOADED
+[  0.211] MAIN_RESUMED ready_for_ui
+[  0.245] S[main/9608] {"ev": "dlopen", "name": "android_dlopen_ext", "path": "/data/app/com.linux.permissionmanager--hPmp9O1rZn8DTFsbWy18A==/oat/arm64/base.odex", "ret": "0x9ba85e14f60f0571"}
+[ 40.379] S[main/9608] {"ev": "dlopen", "name": "android_dlopen_ext", "path": "/data/app/com.linux.permissionmanager--hPmp9O1rZn8DTFsbWy18A==/base.apk!/lib/arm64-v8a/libpermissionmanager.so", "ret": "0xec88c69c812e63df"}
+[ 40.381] S[main/9608] {"ready": true, "pid": 9608, "base": "0x728666d000", "name": "libpermissionmanager.so", "tid": 9630}
+[ 40.381] S[main/9608] {"hooked": "0x171b24"}
+[ 40.382] S[main/9608] {"hooked": "0x1719cc"}
+[ 40.384] S[main/9608] {"hooked": "0x171914"}
+[ 40.388] S[main/9608] {"hooks": "all-installed"}
+[ 40.415] SEEN pid=9783 name=com.linux.permissionmanager
+[ 40.420] S[main/9608] {"ev": "fork_leave", "pid": 9608, "child": 9785, "lr": "m+0x1716d4", "sigstop": 0}
+[ 40.421] S[main/9608] {"ev": "L171684", "pid": 9608, "ret": 0, "obj": "ffffffff4a0000004b000000ffffffff8825000039260000a08278c27f000000"}
+[ 40.421] S[main/9608] {"ev": "E1719cc", "pid": 9608, "tid": 9608, "caller": "m+0x171ff8", "obj": "0x7fc27880d8", "fd": 75, "fdpath": "pipe:[124485]", "buf": "0x7fc27880d0", "buf_in": "0000000000000000", "obj32": "ffffffff4a0000004b000000ffffffff8825000039260000a08278c27f000000"}
+[ 40.421] CHILD_ATTACH_ERR pid=9783 try=0 unable to find process with pid 9783
+[ 40.464] S[main/9608] {"ev": "libc_read", "pid": 9608, "tid": 9608, "fd": 75, "n": 8, "lr": "m+0x171948", "buf": "e4b1ffffffffffff"}
+[ 40.465] S[main/9608] {"ev": "L1719cc", "pid": 9608, "ret": 1, "fd": 75, "buf_out": "e4b1ffffffffffff"}
+[ 40.466] S[main/9608] {"ev": "E171898", "pid": 9608, "obj": "0x7fc27880d8", "fd": 75, "fdpath": "pipe:[124485]", "st": "00000000000000000000000000000000"}
+[ 40.468] S[main/9608] {"ev": "E171914", "pid": 9608, "tid": 9608, "fd": 75, "fdpath": "pipe:[124485]", "cnt": 8, "caller": "m+0x1718cc", "buf": "0x7fc2788048", "buf_in": "0000000000000000"}
+[ 40.468] S[main/9608] {"ev": "libc_read", "pid": 9608, "tid": 9608, "fd": 75, "n": 8, "lr": "m+0x171948", "buf": "0000000000000000"}
+[ 40.468] S[main/9608] {"ev": "L171914", "pid": 9608, "ret": 1, "fd": 75, "buf_out": "0000000000000000"}
+[ 40.468] S[main/9608] {"ev": "L171898", "pid": 9608, "ret": 1}
+[ 40.475] CHILD_ATTACH_ERR pid=9783 try=1 unable to find process with pid 9783
+[ 40.520] CHILD_ATTACH_ERR pid=9785 try=0 target exited with status 0
+[ 40.529] CHILD_ATTACH_ERR pid=9783 try=2 unable to find process with pid 9783
+[ 40.574] CHILD_ATTACH_ERR pid=9785 try=1 unable to find process with pid 9785
+[ 40.584] CHILD_ATTACH_ERR pid=9783 try=3 unable to find process with pid 9783
+[ 40.629] CHILD_ATTACH_ERR pid=9785 try=2 unable to find process with pid 9785
+[ 40.640] CHILD_ATTACH_ERR pid=9783 try=4 unable to find process with pid 9783
+[ 40.685] CHILD_ATTACH_ERR pid=9785 try=3 unable to find process with pid 9785
+[ 40.699] CHILD_ATTACH_ERR pid=9783 try=5 unable to find process with pid 9783
+[ 40.742] CHILD_ATTACH_ERR pid=9785 try=4 unable to find process with pid 9785
+[ 40.749] CHILD_GAVEUP pid=9783
+[ 40.799] CHILD_ATTACH_ERR pid=9785 try=5 unable to find process with pid 9785
+[ 40.850] CHILD_GAVEUP pid=9785
+[ 42.944] S[main/9608] {"ev": "E171b24", "pid": 9608, "tid": 9608, "entry_sp": "0x7fc27889d0", "sp": "0x7fc2788940", "slot": "0x7fc2788948", "slot_in": "0", "obj16": "000000000000f03f00000000000000008a80adeb000000000000000000000000"}
+[ 42.962] S[main/9608] {"ev": "fork_leave", "pid": 9608, "child": 9800, "lr": "m+0x1716d4", "sigstop": 0}
+[ 42.965] S[main/9608] {"ev": "L171684", "pid": 9608, "ret": 0, "obj": "ffffffff4700000050000000ffffffff88250000482600000000000000000000"}
+[ 42.969] S[main/9608] {"ev": "E1719cc", "pid": 9608, "tid": 9608, "caller": "m+0x171b5c", "obj": "0x7fc2788950", "fd": 80, "fdpath": "pipe:[127398]", "buf": "0x7fc2788948", "buf_in": "0000000000000000", "obj32": "ffffffff4700000050000000ffffffff88250000482600000000000000000000"}
+[ 43.014] S[main/9608] {"ev": "libc_read", "pid": 9608, "tid": 9608, "fd": 80, "n": 8, "lr": "m+0x171948", "buf": "e4b1ffffffffffff"}
+[ 43.015] S[main/9608] {"ev": "L1719cc", "pid": 9608, "ret": 1, "fd": 80, "buf_out": "e4b1ffffffffffff"}
+[ 43.015] CHILD_ATTACH_ERR pid=9800 try=0 target exited with status 0
+[ 43.015] S[main/9608] {"ev": "L171b24", "pid": 9608, "tid": 9608, "ret": "0xffffffffffffb1e4", "ret32": -19996, "slot_out": "0", "slot_out32": 0}
+[ 43.073] CHILD_ATTACH_ERR pid=9800 try=1 unable to find process with pid 9800
+[ 43.129] CHILD_ATTACH_ERR pid=9800 try=2 unable to find process with pid 9800
+[ 43.187] CHILD_ATTACH_ERR pid=9800 try=3 unable to find process with pid 9800
+[ 43.245] CHILD_ATTACH_ERR pid=9800 try=4 unable to find process with pid 9800
+[ 43.301] CHILD_ATTACH_ERR pid=9800 try=5 unable to find process with pid 9800
+[ 43.352] CHILD_GAVEUP pid=9800
+[ 94.704] S[main/9608] {"ev": "E171b24", "pid": 9608, "tid": 9608, "entry_sp": "0x7fc27889d0", "sp": "0x7fc2788940", "slot": "0x7fc2788948", "slot_in": "0", "obj16": "4ebffc00000000004f21fd0000000000cf7bfd000000000003cffd0000000000"}
+[ 94.715] S[main/9608] {"ev": "fork_leave", "pid": 9608, "child": 9886, "lr": "m+0x1716d4", "sigstop": 0}
+[ 94.728] S[main/9608] {"ev": "L171684", "pid": 9608, "ret": 0, "obj": "ffffffff5000000053000000ffffffff882500009e26000003cffd0000000000"}
+[ 94.732] S[main/9608] {"ev": "E1719cc", "pid": 9608, "tid": 9608, "caller": "m+0x171b5c", "obj": "0x7fc2788950", "fd": 83, "fdpath": "pipe:[123525]", "buf": "0x7fc2788948", "buf_in": "0000000000000000", "obj32": "ffffffff5000000053000000ffffffff882500009e26000003cffd0000000000"}
+[ 94.770] S[main/9608] {"ev": "libc_read", "pid": 9608, "tid": 9608, "fd": 83, "n": 8, "lr": "m+0x171948", "buf": "e4b1ffffffffffff"}
+[ 94.772] S[main/9608] {"ev": "L1719cc", "pid": 9608, "ret": 1, "fd": 83, "buf_out": "e4b1ffffffffffff"}
+[ 94.775] CHILD_ATTACH_ERR pid=9886 try=0 target exited with status 0
+[ 94.778] S[main/9608] {"ev": "L171b24", "pid": 9608, "tid": 9608, "ret": "0xffffffffffffb1e4", "ret32": -19996, "slot_out": "0", "slot_out32": 0}
+[ 94.832] CHILD_ATTACH_ERR pid=9886 try=1 unable to find process with pid 9886
+[ 94.890] CHILD_ATTACH_ERR pid=9886 try=2 unable to find process with pid 9886
+[ 94.946] CHILD_ATTACH_ERR pid=9886 try=3 unable to find process with pid 9886
+[ 95.007] CHILD_ATTACH_ERR pid=9886 try=4 unable to find process with pid 9886
+[ 95.064] CHILD_ATTACH_ERR pid=9886 try=5 unable to find process with pid 9886
+[ 95.115] CHILD_GAVEUP pid=9886
+[118.674] S[main/9608] {"ev": "E171b24", "pid": 9608, "tid": 9608, "entry_sp": "0x7fc27889d0", "sp": "0x7fc2788940", "slot": "0x7fc2788948", "slot_in": "0", "obj16": "4ebffc00000000004f21fd0000000000cf7bfd000000000003cffd0000000000"}
+[118.693] S[main/9608] {"ev": "fork_leave", "pid": 9608, "child": 10058, "lr": "m+0x1716d4", "sigstop": 0}
+[118.695] S[main/9608] {"ev": "L171684", "pid": 9608, "ret": 0, "obj": "ffffffff5000000053000000ffffffff882500004a27000003cffd0000000000"}
+[118.697] S[main/9608] {"ev": "E1719cc", "pid": 9608, "tid": 9608, "caller": "m+0x171b5c", "obj": "0x7fc2788950", "fd": 83, "fdpath": "pipe:[129258]", "buf": "0x7fc2788948", "buf_in": "0000000000000000", "obj32": "ffffffff5000000053000000ffffffff882500004a27000003cffd0000000000"}
+[118.746] S[main/9608] {"ev": "libc_read", "pid": 9608, "tid": 9608, "fd": 83, "n": 8, "lr": "m+0x171948", "buf": "e4b1ffffffffffff"}
+[118.746] S[main/9608] {"ev": "L1719cc", "pid": 9608, "ret": 1, "fd": 83, "buf_out": "e4b1ffffffffffff"}
+[118.797] CHILD_ATTACH_ERR pid=10058 try=0 target exited with status 0
+[118.799] S[main/9608] {"ev": "L171b24", "pid": 9608, "tid": 9608, "ret": "0xffffffffffffb1e4", "ret32": -19996, "slot_out": "0", "slot_out32": 0}
+[118.855] CHILD_ATTACH_ERR pid=10058 try=1 unable to find process with pid 10058
+[118.914] CHILD_ATTACH_ERR pid=10058 try=2 unable to find process with pid 10058
+[118.970] CHILD_ATTACH_ERR pid=10058 try=3 unable to find process with pid 10058
+[119.026] CHILD_ATTACH_ERR pid=10058 try=4 unable to find process with pid 10058
+[119.081] CHILD_ATTACH_ERR pid=10058 try=5 unable to find process with pid 10058
+[119.132] CHILD_GAVEUP pid=10058
+[160.317] DONE
+[160.327] UNLOADED
+
+
+===== [B] 子进程侧 (dyn_child2.js, 父 pid 14949 / 子 pid 15510) : 0x171b98 -> 0x183848 -> 0x183d10(空分支) -> 0x163908(w1=0) -> -19996 -> write(fd) -> _exit =====
+after-lite 0x0000000000000000
+[pid=14949 t=1796100009729] script loaded pid=14949
+[pid=14949 t=1796100009741] === setup base=0x7286757000 mod=libpermissionmanager.so tid=15057 ===
+[pid=14949 t=1796100009745] hooked F171b98 @ 0x72868c8b98
+[pid=14949 t=1796100009746] hooked F163908 @ 0x72868ba908
+[pid=14949 t=1796100009749] hooked F183848 @ 0x72868da848
+[pid=14949 t=1796100009750] hooked F183d10 @ 0x72868dad10
+[pid=14949 t=1796100009751] hooked F15cb0c @ 0x72868b3b0c
+[pid=14949 t=1796100009752] hooked F183d24 @ 0x72868dad24
+[pid=14949 t=1796100009754] hooked F171bdc @ 0x72868c8bdc
+[pid=14949 t=1796100009754] hooked F172c0c @ 0x72868c9c0c
+[pid=14949 t=1796100009754] hooked F172bb0 @ 0x72868c9bb0
+[pid=14949 t=1796100009754] setup done
+[pid=14949 t=1796100021192] F171b98 CHILD-FIRST-JUMP pid=14949 tid=15078 lr=m+0x171b4c x0=0x1
+[pid=14949 t=1796100021194] F15cb0c ENTER pid=14949 x0=0x7fc27886a8 [x0]=0x727ad9f100 [x0+8]=0x727ad9f200 len=0x100 lr=m+0x15da40
+[pid=14949 t=1796100021194]   x0[0..32]=00f1d97a7200000000f2d97a7200000000f2d97a72000000390000080a000000
+[pid=14949 t=1796100021195] F163908 ENTER pid=14949 x0=0x727ad9f100 w1=256 w1u=256 x2=0x7fc2788768 lr=0x728393040c
+[pid=14949 t=1796100021195]   w1==0?false w1&3!=0?false w1<0x40?false
+[pid=14949 t=1796100021195]   x0[0..64]=5f2403d5f353bfa9f55bbfa9f763bfa9f96bbfa9fb73bfa96a4144f86c4d40b96d5140b9ea33bfa9ed47bfa9fd7bbfa914000014120000143863353663363039
+[pid=14949 t=1796100021199] F163908 LEAVE ret=0x0 ret32=0 (w1 was 256)
+[pid=14949 t=1796100021199] F15cb0c LEAVE ret=0x0 ret32=0
+[pid=14949 t=1796100021235] F15cb0c ENTER pid=14949 x0=0x7fc27887e8 [x0]=0x727ad9f100 [x0+8]=0x727ad9f200 len=0x100 lr=m+0x15da40
+[pid=14949 t=1796100021235]   x0[0..32]=00f1d97a7200000000f2d97a7200000000f2d97a72000000390000080a000000
+[pid=14949 t=1796100021236] F163908 ENTER pid=14949 x0=0x727ad9f100 w1=256 w1u=256 x2=0x7fc27888c0 lr=0x728393040c
+[pid=14949 t=1796100021236]   w1==0?false w1&3!=0?false w1<0x40?false
+[pid=14949 t=1796100021236]   x0[0..64]=5f2403d5f353bfa9f55bbfa9f763bfa9f96bbfa9fb73bfa96a4144f86c4d40b96d5140b9ea33bfa9ed47bfa9fd7bbfa914000014120000143863353663363039
+[pid=14949 t=1796100021236] F163908 LEAVE ret=0x0 ret32=0 (w1 was 256)
+[pid=14949 t=1796100021236] F15cb0c LEAVE ret=0x0 ret32=0
+[pid=14949 t=1796100021236] F15cb0c ENTER pid=14949 x0=0x7fc2788838 [x0]=0x736af9bcc0 [x0+8]=0x736af9bddc len=0x11c lr=m+0x15c694
+[pid=14949 t=1796100021236]   x0[0..32]=c0bcf96a73000000dcbdf96a73000000dcbdf96a730000003900000802000000
+[pid=14949 t=1796100021237] F163908 ENTER pid=14949 x0=0x736af9bcc0 w1=284 w1u=284 x2=0x7fc2788828 lr=0x728393040c
+[pid=14949 t=1796100021237]   w1==0?false w1&3!=0?false w1<0x40?false
+[pid=14949 t=1796100021237]   x0[0..64]=5f2403d5f353bfa9f55bbfa9f763bfa9f96bbfa9fb73bfa96a4144f86c4d40b96d5140b9ea33bfa9ed47bfa9fd7bbfa914000014120000143863353663363039
+[pid=14949 t=1796100021237] F163908 LEAVE ret=0x0 ret32=0 (w1 was 284)
+[pid=14949 t=1796100021237] F15cb0c LEAVE ret=0x0 ret32=0
+[pid=14949 t=1796100021237] F15cb0c ENTER pid=14949 x0=0x7fc2788838 [x0]=0x736af9bcc0 [x0+8]=0x736af9bdd8 len=0x118 lr=m+0x15c694
+[pid=14949 t=1796100021237]   x0[0..32]=c0bcf96a73000000d8bdf96a73000000d8bdf96a730000003900000802000000
+[pid=14949 t=1796100021237] F163908 ENTER pid=14949 x0=0x736af9bcc0 w1=280 w1u=280 x2=0x7fc2788828 lr=0x728393040c
+[pid=14949 t=1796100021237]   w1==0?false w1&3!=0?false w1<0x40?false
+[pid=14949 t=1796100021237]   x0[0..64]=5f2403d5f353bfa9f55bbfa9f763bfa9f96bbfa9fb73bfa96a4144f86c4d40b96d5140b9ea33bfa9ed47bfa9fd7bbfa914000014120000143863353663363039
+[pid=14949 t=1796100021238] F163908 LEAVE ret=0x0 ret32=0 (w1 was 280)
+[pid=14949 t=1796100021238] F15cb0c LEAVE ret=0x0 ret32=0
+[pid=14949 t=1796100021238] F15cb0c ENTER pid=14949 x0=0x7fc2788838 [x0]=0x736af9bcc0 [x0+8]=0x736af9bddc len=0x11c lr=m+0x15c694
+[pid=14949 t=1796100021238]   x0[0..32]=c0bcf96a73000000dcbdf96a73000000dcbdf96a730000003900000802000000
+[pid=14949 t=1796100021238] F163908 ENTER pid=14949 x0=0x736af9bcc0 w1=284 w1u=284 x2=0x7fc2788828 lr=0x728393040c
+[pid=14949 t=1796100021238]   w1==0?false w1&3!=0?false w1<0x40?false
+[pid=14949 t=1796100021238]   x0[0..64]=5f2403d5f353bfa9f55bbfa9f763bfa9f96bbfa9fb73bfa96a4144f86c4d40b96d5140b9ea33bfa9ed47bfa9fd7bbfa914000014120000143863353663363039
+[pid=14949 t=1796100021239] F163908 LEAVE ret=0x0 ret32=0 (w1 was 284)
+[pid=14949 t=1796100021239] F15cb0c LEAVE ret=0x0 ret32=0
+[pid=14949 t=1796100021239] F15cb0c ENTER pid=14949 x0=0x7fc2788838 [x0]=0x736af9bcc0 [x0+8]=0x736af9bdd8 len=0x118 lr=m+0x15c694
+[pid=14949 t=1796100021239]   x0[0..32]=c0bcf96a73000000d8bdf96a73000000d8bdf96a730000003900000802000000
+[pid=14949 t=1796100021239] F163908 ENTER pid=14949 x0=0x736af9bcc0 w1=280 w1u=280 x2=0x7fc2788828 lr=0x728393040c
+[pid=14949 t=1796100021239]   w1==0?false w1&3!=0?false w1<0x40?false
+[pid=14949 t=1796100021239]   x0[0..64]=5f2403d5f353bfa9f55bbfa9f763bfa9f96bbfa9fb73bfa96a4144f86c4d40b96d5140b9ea33bfa9ed47bfa9fd7bbfa914000014120000143863353663363039
+[pid=14949 t=1796100021239] F163908 LEAVE ret=0x0 ret32=0 (w1 was 280)
+[pid=14949 t=1796100021239] F15cb0c LEAVE ret=0x0 ret32=0
+[pid=14949 t=1796100021240] F15cb0c ENTER pid=14949 x0=0x7fc2788858 [x0]=0x736af9bcc0 [x0+8]=0x736af9bdd0 len=0x110 lr=m+0x16ce98
+[pid=14949 t=1796100021240]   x0[0..32]=c0bcf96a73000000d0bdf96a73000000d0bdf96a73000000390000080b000000
+[pid=14949 t=1796100021240] F163908 ENTER pid=14949 x0=0x736af9bcc0 w1=272 w1u=272 x2=0x7fc2788848 lr=0x728393040c
+[pid=14949 t=1796100021240]   w1==0?false w1&3!=0?false w1<0x40?false
+[pid=14949 t=1796100021240]   x0[0..64]=5f2403d5f353bfa9f55bbfa9f763bfa9f96bbfa9fb73bfa96a4144f86c4d40b96d5140b9ea33bfa9ed47bfa9fd7bbfa914000014120000143863353663363039
+[pid=14949 t=1796100021240] F163908 LEAVE ret=0x0 ret32=0 (w1 was 272)
+[pid=14949 t=1796100021240] F15cb0c LEAVE ret=0x0 ret32=0
+[pid=14949 t=1796100021240] F183848 ENTER pid=14949 x0=0x7fc2788910 x1=0x7e0 x2=0x176 x3=0x6 lr=m+0x1805d8
+[pid=14949 t=1796100021240] F183d10 ENTER pid=14949 x0=0x72d9b1b540 lr=m+0x183abc
+[pid=14949 t=1796100021240] F183d24 ***EMPTY-BLOB BRANCH*** pid=14949 x0=0x72d9b1b540 x1=0x7fc2788478 x2=0x8 lr=0x728393030c
+[pid=14949 t=1796100021241] F183d10 LEAVE ret=0x72d9b1b540 isNull=false [ret]=0x7286904df0 [ret+8]=272641
+[pid=14949 t=1796100021241] F15cb0c ENTER pid=14949 x0=0x7fc27887d8 [x0]=0x0 [x0+8]=0x0 len=0x0 lr=m+0x183acc
+[pid=14949 t=1796100021241]   x0[0..32]=000000000000000000000000000000000000000000000000390000080c000000
+[pid=14949 t=1796100021241] F163908 ENTER pid=14949 x0=0x0 w1=0 w1u=0 x2=0x7fc27888b8 lr=0x728393040c
+[pid=14949 t=1796100021241]   w1==0?true w1&3!=0?false w1<0x40?true
+[pid=14949 t=1796100021241] F163908 LEAVE ret=0xffffffffffffb1e4 ret32=-19996 (w1 was 0)
+[pid=14949 t=1796100021241] F15cb0c LEAVE ret=0xffffffffffffb1e4 ret32=-19996
+[pid=14949 t=1796100021241] F183848 LEAVE ret=0xffffffffffffb1e4 isNull=false
+[pid=14949 t=1796100021241] F171bdc store-err pid=14949 x19=0xffffffffffffb1e4 x19_32=-19996
+[pid=14949 t=1796100021242] F172c0c ENTER pid=14949 x0=0x7fc2788950 x0+0xc=84 x1=0x80 [x1]=ERR:Error: access violation accessing 0x80
+[pid=14949 t=1796100021242] F172c0c LEAVE ret=1
+[pid=14949 t=1796100021242] F172bb0 (_exit path) pid=14949 lr=m+0x171bf4
+
+
+===== [C] 子进程侧 asmjit 判空链明细 (dyn_child3.js) =====
+after-lite 0x0000000000000000
+[pid=14949 t=1796100173800] script3 loaded pid=14949
+[pid=14949 t=1796100173813] === setup3 base=0x7286757000 tid=15396 ===
+[pid=14949 t=1796100173817] hooked F171b98
+[pid=14949 t=1796100173820] hooked F171bdc
+[pid=14949 t=1796100173820] hooked F172c0c
+[pid=14949 t=1796100173821] hooked F163908
+[pid=14949 t=1796100173823] hookerr F1a1570 Error: unable to intercept function at 0x72868f8570; please file a bug
+[pid=14949 t=1796100173824] hooked F183d10
+[pid=14949 t=1796100173825] hooked F183d54
+[pid=14949 t=1796100173828] hooked F183848
+[pid=14949 t=1796100173828] setup3 done
+[pid=14949 t=1796100183645] F171b98 CHILD-FIRST-JUMP tid=15424 lr=m+0x171b4c
+[pid=14949 t=1796100183646] F163908 ENTER x0=0x727ad9f400 w1=256 x2=0x7fc2788768 lr=m+0x15da40  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100183648] F163908 LEAVE ret=0
+[pid=14949 t=1796100183686] F163908 ENTER x0=0x727ad9f400 w1=256 x2=0x7fc27888c0 lr=m+0x15da40  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100183687] F163908 LEAVE ret=0
+[pid=14949 t=1796100183687] F163908 ENTER x0=0x736ae57380 w1=284 x2=0x7fc2788828 lr=m+0x15c694  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100183688] F163908 LEAVE ret=0
+[pid=14949 t=1796100183688] F163908 ENTER x0=0x736ae57380 w1=280 x2=0x7fc2788828 lr=m+0x15c694  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100183688] F163908 LEAVE ret=0
+[pid=14949 t=1796100183688] F163908 ENTER x0=0x736ae57380 w1=284 x2=0x7fc2788828 lr=m+0x15c694  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100183689] F163908 LEAVE ret=0
+[pid=14949 t=1796100183689] F163908 ENTER x0=0x736ae57380 w1=280 x2=0x7fc2788828 lr=m+0x15c694  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100183689] F163908 LEAVE ret=0
+[pid=14949 t=1796100183690] F163908 ENTER x0=0x736ae57380 w1=272 x2=0x7fc2788848 lr=m+0x16ce98  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100183690] F163908 LEAVE ret=0
+[pid=14949 t=1796100183690] F183848 ENTER x0=0x7fc2788910 x1=0x7e0 x2=0x176 x3=0x6 lr=m+0x1805d8
+[pid=14949 t=1796100183690] F183d10 ENTER holder=0x727b43fd80 [h+0x40]=0x72d9b213e0 [[h+0x40]+8]u8=1 [h+0x30]=0x727b706700 [[[h+0x30]+0xd8]]=0x727acec1a0
+[pid=14949 t=1796100183690]          section->{begin,end}=0x727b1f0600,0x128
+[pid=14949 t=1796100183690]          [h+0x40] obj[0..0x60]=404b90867200000001000000000000000400000004000000cf00000000020000002d62d472000000ffffffff00020000002d62d472000000ffffffff00020000002d62d472000000ffffffff00020000002d62d472000000ffffffff00020000
+[pid=14949 t=1796100183691]          holder[0..0x120]=f04d908672000000012904000000000000000000000000004000000000000000000000000100000000000000000000000067707b720000008031ee6a73000000e013b2d972000000060000000000000039000008000000000000000000000000000000000000000094308f867200000008338f86720000004c358f8672000000ec468f867200000050488f8672000000a0c1ce7a7200000000061f7b7200000020451f7b7200000028071f7b7200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+[pid=14949 t=1796100183691] F163908 ENTER x0=0x0 w1=0 x2=0x7fc27888b8 lr=m+0x183acc  w1==0?true w1&3?false w1<0x40?true
+[pid=14949 t=1796100183691] F163908 LEAVE ret=-19996
+[pid=14949 t=1796100183691] F183848 LEAVE ret=-19996 isNull=false
+[pid=14949 t=1796100183691] F171bdc store-err x19_32=-19996
+[pid=14949 t=1796100183691] F172c0c write fd=84 buf=0x80 val=ERR:Error: access violation accessing 0x80
+[pid=14949 t=1796100183691] F172c0c ret=1
+[pid=14949 t=1796100226962] F171b98 CHILD-FIRST-JUMP tid=15510 lr=m+0x171b4c
+[pid=14949 t=1796100226964] F163908 ENTER x0=0x727b57d300 w1=256 x2=0x7fc2788768 lr=m+0x15da40  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100226967] F163908 LEAVE ret=0
+[pid=14949 t=1796100227006] F163908 ENTER x0=0x727b57d300 w1=256 x2=0x7fc27888c0 lr=m+0x15da40  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100227007] F163908 LEAVE ret=0
+[pid=14949 t=1796100227008] F163908 ENTER x0=0x736af9bcc0 w1=284 x2=0x7fc2788828 lr=m+0x15c694  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100227009] F163908 LEAVE ret=0
+[pid=14949 t=1796100227009] F163908 ENTER x0=0x736af9bcc0 w1=280 x2=0x7fc2788828 lr=m+0x15c694  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100227010] F163908 LEAVE ret=0
+[pid=14949 t=1796100227010] F163908 ENTER x0=0x736af9bcc0 w1=284 x2=0x7fc2788828 lr=m+0x15c694  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100227011] F163908 LEAVE ret=0
+[pid=14949 t=1796100227011] F163908 ENTER x0=0x736af9bcc0 w1=280 x2=0x7fc2788828 lr=m+0x15c694  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100227012] F163908 LEAVE ret=0
+[pid=14949 t=1796100227012] F163908 ENTER x0=0x736af9bcc0 w1=272 x2=0x7fc2788848 lr=m+0x16ce98  w1==0?false w1&3?false w1<0x40?false
+[pid=14949 t=1796100227012] F163908 LEAVE ret=0
+[pid=14949 t=1796100227013] F183848 ENTER x0=0x7fc2788910 x1=0x7e0 x2=0x176 x3=0x6 lr=m+0x1805d8
+[pid=14949 t=1796100227013] F183d10 ENTER holder=0x72d9b1ba80 [h+0x40]=0x72d9b21450 [[h+0x40]+8]u8=1 [h+0x30]=0x727b706b80 [[[h+0x30]+0xd8]]=0x727acc7660
+[pid=14949 t=1796100227013]          section->{begin,end}=0x727b1f0c40,0x128
+[pid=14949 t=1796100227013]          [h+0x40] obj[0..0x60]=404b90867200000001000000000000001046908672000000000000000000000048e60e67730000000300000083e8684348e60e6773000000030000000000000048e60e67730000000300000000000000002d62d472000000ffffffff00020000
+[pid=14949 t=1796100227014]          holder[0..0x120]=f04d90867200000001290400000000000000000000000000400000000000000000000000010000000000000000000000806b707b7200000080a68a7b720000005014b2d972000000060000000000000039000008000000000000000000000000000000000000000094308f867200000008338f86720000004c358f8672000000ec468f867200000050488f86720000006076cc7a72000000400c1f7b72000000604b1f7b72000000680d1f7b7200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e0de5e3f0000000000008040010d000000000000f0f2e96a7300000000001c420000803f
+[pid=14949 t=1796100227014] F163908 ENTER x0=0x0 w1=0 x2=0x7fc27888b8 lr=m+0x183acc  w1==0?true w1&3?false w1<0x40?true
+[pid=14949 t=1796100227014] F163908 LEAVE ret=-19996
+[pid=14949 t=1796100227014] F183848 LEAVE ret=-19996 isNull=false
+[pid=14949 t=1796100227014] F171bdc store-err x19_32=-19996
+[pid=14949 t=1796100227015] F172c0c write fd=84 buf=0x80 val=ERR:Error: access violation accessing 0x80
+[pid=14949 t=1796100227015] F172c0c ret=1
+
+
+===== [D] 子进程身份 (dyn_child5.js) : Process.id=getpid=15510, getppid=14949 =====
+after-lite 0x0000000000000000
+script5 loaded pid=14949
+setup pid=14949 base=0x7286757000
+F171b98 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949
+F163908 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949 x0=0x727b57d300 w1=256
+F163908 LEAVE Process.id=14949 ret=0
+F163908 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949 x0=0x727b57d300 w1=256
+F163908 LEAVE Process.id=14949 ret=0
+F163908 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949 x0=0x736af9bcc0 w1=284
+F163908 LEAVE Process.id=14949 ret=0
+F163908 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949 x0=0x736af9bcc0 w1=280
+F163908 LEAVE Process.id=14949 ret=0
+F163908 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949 x0=0x736af9bcc0 w1=284
+F163908 LEAVE Process.id=14949 ret=0
+F163908 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949 x0=0x736af9bcc0 w1=280
+F163908 LEAVE Process.id=14949 ret=0
+F163908 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949 x0=0x736af9bcc0 w1=272
+F163908 LEAVE Process.id=14949 ret=0
+F163908 ENTER Process.id=14949 tid=15510 getpid=15510 getppid=14949 x0=0x0 w1=0
+F163908 LEAVE Process.id=14949 ret=-19996
+
+
+
+===== [E] asmjit reportError 命中 (dyn_asmjit.js, 子进程 15695/父 14949) : err=48 InvalidDisplacement / stur wzr, [x12, 374] / emit@m+0x183aa4 =====
+after-lite 0x0000000000000000
+asmjit script loaded PID=14949
+=== setup asmjit base=0x7286757000 getpid=14949 ===
+hooked reportError 0x190474
+hooked setErrorHandler 0x190438
+hooked setErrorHandler 0x18e614
+hooked handleError 0x190c60
+hooked emit 0x1843ec
+hooked emit 0x1843dc
+hooked emit 0x184454
+hooked emit 0x1905dc
+hooked 0x183d10
+setup done
+setErrorHandler@0x190438 this=0x72d9b20c40 handler=0x72d9b21590 vptr=0x72869044e8 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b20c40 handler=0x72d9b21590 vptr=0x72869044e8 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b20c40 handler=0x72d9b21590 vptr=0x7286904438 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b20c40 handler=0x72d9b21590 vptr=0x7286904438 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b20c40 handler=0x72d9b21590 vptr=0x7286904438 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b20c40 handler=0x72d9b21590 vptr=0x7286904438 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b20c40 handler=0x72d9b21590 vptr=0x7286904888 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b20c40 handler=0x72d9b21590 vptr=0x7286904b40 handleError=m+0x190c38
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+emit@m+0x1843ec x0=0x1 x1=0x7286b242d8 x2=0x1 x3=0x1 w4=-1032288809 lr=m+0x1838c8 getpid=15695
+emit@m+0x1843ec x0=0x0 x1=0x7fc27884e8 x2=0x15 x3=0x15 w4=-1032289027 lr=m+0x183904 getpid=15695
+emit@m+0x184454 x0=0x72d9b20c40 x1=0x3 x2=0x72867c79c4 x3=0x72867c79c4 w4=-1032288336 lr=m+0x183928 getpid=15695
+emit@m+0x1843ec x0=0x0 x1=0x7fc27884e8 x2=0x10 x3=0x10 w4=-1032289032 lr=m+0x183938 getpid=15695
+emit@m+0x1843dc x0=0x0 x1=0x7fc27884e8 x2=0x12 x3=0x12 w4=-1032289030 lr=m+0x183948 getpid=15695
+emit@m+0x1843dc x0=0x0 x1=0x7fc27884e8 x2=0x12 x3=0x12 w4=-1032289030 lr=m+0x183954 getpid=15695
+emit@m+0x1843dc x0=0x0 x1=0x7fc27884e8 x2=0x12 x3=0x12 w4=-1032289030 lr=m+0x183964 getpid=15695
+emit@m+0x1843dc x0=0x0 x1=0x7fc27884e8 x2=0x12 x3=0x12 w4=-1032289030 lr=m+0x183974 getpid=15695
+emit@m+0x184454 x0=0x72d9b20c40 x1=0x146 x2=0x72867c79e4 x3=0x7fc27887b0 w4=-2038661660 lr=m+0x183990 getpid=15695
+emit@m+0x1843ec x0=0x1 x1=0x7286b242d8 x2=0x1 x3=0x1 w4=-1032288729 lr=m+0x1839a8 getpid=15695
+emit@m+0x1843dc x0=0x0 x1=0x7fc27884e8 x2=0x11 x3=0x11 w4=-1032289031 lr=m+0x1839c0 getpid=15695
+emit@m+0x1843ec x0=0x0 x1=0x7fc27884e8 x2=0xe x3=0xe w4=-1032289034 lr=m+0x1839cc getpid=15695
+emit@m+0x1843dc x0=0x0 x1=0x7fc27884e8 x2=0x12 x3=0x12 w4=-1032289030 lr=m+0x1839d8 getpid=15695
+emit@m+0x1843ec x0=0x0 x1=0x7fc27884e8 x2=0x16 x3=0x16 w4=-1032289026 lr=m+0x183a8c getpid=15695
+emit@m+0x184454 x0=0x72d9b20c40 x1=0x146 x2=0x72867c79e4 x3=0x7fc27887b0 w4=-2038661660 lr=m+0x183aa8 getpid=15695
+*** reportError getpid=15695 getppid=14949 tid=15695 emitter=0x72d9b20c40 err=48 (InvalidDisplacement) msg="InvalidDisplacement: stur wzr, [x12, 374]�������� �is�����*�r����`�ks�����������x����@��r���v�������}|�r����}|�r���������� �js�������������������x���� ��r�������������������Ђx������������"
+    bt: m+0x19a5c0 <- m+0x19a5c0 <- m+0x198510 <- m+0x183aa8 <- m+0x183aa8
+    reportError ret=48
+setErrorHandler@0x190438 this=0x72d9b45f00 handler=0x72d9b21580 vptr=0x7286904610 handleError=m+0x190c38
+0x183d10 holder=0x72d9b20c40 [[h+0x40]+8]i32=1 getpid=15695
+

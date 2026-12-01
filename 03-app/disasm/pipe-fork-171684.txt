@@ -1,0 +1,63 @@
+# range 0x171684 .. 0x171770  (59 instructions)
+# source: llvm-objdump -d --no-show-raw-insn libpermissionmanager.so (SKRoot Pro 4.2.3)
+# note: addresses are file offsets == vaddr offsets relative to the .so load base
+
+  00171684:  sub	sp, sp, #0x30
+  00171688:  stp	x29, x30, [sp, #0x10]
+  0017168c:  stp	x20, x19, [sp, #0x20]
+  00171690:  add	x29, sp, #0x10
+  00171694:  mov	x19, x0
+  00171698:  mov	x8, #-0x1               // =-1
+  0017169c:  add	x0, sp, #0x8
+  001716a0:  mov	w1, #0x80000            // =524288
+  001716a4:  stp	x8, x8, [sp]
+  001716a8:  bl	0x1a0ec0 <pipe2@plt>
+  001716ac:  cmn	w0, #0x1
+  001716b0:  b.eq	0x171740 <__emutls_get_address+0x1a208>
+  001716b4:  mov	x0, sp
+  001716b8:  mov	w1, #0x80000            // =524288
+  001716bc:  bl	0x1a0ec0 <pipe2@plt>
+  001716c0:  cmn	w0, #0x1
+  001716c4:  b.eq	0x171718 <__emutls_get_address+0x1a1e0>
+  001716c8:  mov	x0, xzr
+  001716cc:  bl	0x1a1870 <fflush@plt>
+  001716d0:  bl	0x1a0ed0 <fork@plt>
+  001716d4:  tbnz	w0, #0x1f, 0x171724 <__emutls_get_address+0x1a1ec>
+  001716d8:  mov	w20, w0
+  001716dc:  cbz	w0, 0x171754 <__emutls_get_address+0x1a21c>
+  001716e0:  bl	0x171ae8 <__emutls_get_address+0x1a5b0>
+  001716e4:  ldr	w0, [sp, #0x4]
+  001716e8:  bl	0x1a0ee0 <close@plt>
+  001716ec:  str	w20, [x19, #0x14]
+  001716f0:  bl	0x1a0eb0 <getpid@plt>
+  001716f4:  mov	w8, w0
+  001716f8:  mov	w0, wzr
+  001716fc:  ldr	w9, [sp, #0xc]
+  00171700:  mov	w10, #-0x1              // =-1
+  00171704:  ldr	w11, [sp]
+  00171708:  stp	w10, w8, [x19, #0xc]
+  0017170c:  stp	w10, w9, [x19]
+  00171710:  str	w11, [x19, #0x8]
+  00171714:  b	0x171744 <__emutls_get_address+0x1a20c>
+  00171718:  bl	0x171ae8 <__emutls_get_address+0x1a5b0>
+  0017171c:  ldr	w0, [sp, #0xc]
+  00171720:  b	0x17173c <__emutls_get_address+0x1a204>
+  00171724:  bl	0x171ae8 <__emutls_get_address+0x1a5b0>
+  00171728:  ldr	w0, [sp, #0xc]
+  0017172c:  bl	0x1a0ee0 <close@plt>
+  00171730:  ldr	w0, [sp]
+  00171734:  bl	0x1a0ee0 <close@plt>
+  00171738:  ldr	w0, [sp, #0x4]
+  0017173c:  bl	0x1a0ee0 <close@plt>
+  00171740:  mov	w0, wzr
+  00171744:  ldp	x20, x19, [sp, #0x20]
+  00171748:  ldp	x29, x30, [sp, #0x10]
+  0017174c:  add	sp, sp, #0x30
+  00171750:  ret
+  00171754:  ldr	w0, [sp, #0xc]
+  00171758:  bl	0x1a0ee0 <close@plt>
+  0017175c:  ldr	w0, [sp]
+  00171760:  bl	0x1a0ee0 <close@plt>
+  00171764:  bl	0x1a0f50 <getppid@plt>
+  00171768:  ldp	w10, w9, [sp, #0x4]
+  0017176c:  movi	v0.2d, #0xffffffffffffffff

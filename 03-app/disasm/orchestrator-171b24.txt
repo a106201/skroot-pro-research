@@ -1,0 +1,71 @@
+# range 0x171b24 .. 0x171c30  (67 instructions)
+# source: llvm-objdump -d --no-show-raw-insn libpermissionmanager.so (SKRoot Pro 4.2.3)
+# note: addresses are file offsets == vaddr offsets relative to the .so load base
+
+  00171b24:  sub	sp, sp, #0x90
+  00171b28:  stp	x29, x30, [sp, #0x70]
+  00171b2c:  stp	x20, x19, [sp, #0x80]
+  00171b30:  add	x29, sp, #0x70
+  00171b34:  bl	0x16c87c <__emutls_get_address+0x15344>
+  00171b38:  add	x0, sp, #0x10
+  00171b3c:  bl	0x16f684 <__emutls_get_address+0x1814c>
+  00171b40:  str	xzr, [sp, #0x8]
+  00171b44:  add	x0, sp, #0x10
+  00171b48:  bl	0x171684 <__emutls_get_address+0x1a14c>
+  00171b4c:  tbnz	w0, #0x0, 0x171b98 <__emutls_get_address+0x1a660>
+  00171b50:  add	x0, sp, #0x10
+  00171b54:  add	x1, sp, #0x8
+  00171b58:  bl	0x1719cc <__emutls_get_address+0x1a494>
+  00171b5c:  tbnz	w0, #0x0, 0x171b68 <__emutls_get_address+0x1a630>
+  00171b60:  mov	x8, #-0x4ddc            // =-19932
+  00171b64:  str	x8, [sp, #0x8]
+  00171b68:  ldr	w0, [sp, #0x24]
+  00171b6c:  stur	wzr, [x29, #-0x18]
+  00171b70:  sub	x1, x29, #0x18
+  00171b74:  bl	0x172c04 <__emutls_get_address+0x1b6cc>
+  00171b78:  add	x0, sp, #0x10
+  00171b7c:  ldr	x19, [sp, #0x8]
+  00171b80:  bl	0x16f66c <__emutls_get_address+0x18134>
+  00171b84:  mov	x0, x19
+  00171b88:  ldp	x20, x19, [sp, #0x80]
+  00171b8c:  ldp	x29, x30, [sp, #0x70]
+  00171b90:  add	sp, sp, #0x90
+  00171b94:  ret
+  00171b98:  bl	0x172ba8 <__emutls_get_address+0x1b670>
+  00171b9c:  mov	x19, x0
+  00171ba0:  cbnz	x0, 0x171bdc <__emutls_get_address+0x1a6a4>
+  00171ba4:  bl	0x1733ec <__emutls_get_address+0x1beb4>
+  00171ba8:  mov	x19, x0
+  00171bac:  cbnz	x0, 0x171bdc <__emutls_get_address+0x1a6a4>
+  00171bb0:  sub	x8, x29, #0x18
+  00171bb4:  bl	0x1721a4 <__emutls_get_address+0x1ac6c>
+  00171bb8:  ldurb	w8, [x29, #-0x18]
+  00171bbc:  sub	x0, x29, #0x18
+  00171bc0:  ldur	x9, [x29, #-0x10]
+  00171bc4:  lsr	x10, x8, #1
+  00171bc8:  tst	w8, #0x1
+  00171bcc:  csel	x19, x10, x9, eq
+  00171bd0:  bl	0x1a1120 <_ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev@plt>
+  00171bd4:  cbnz	x19, 0x171bf4 <__emutls_get_address+0x1a6bc>
+  00171bd8:  mov	x19, #-0x4e1d           // =-19997
+  00171bdc:  str	x19, [sp, #0x8]
+  00171be0:  add	x0, sp, #0x10
+  00171be4:  bl	0x172c0c <__emutls_get_address+0x1b6d4>
+  00171be8:  add	x0, sp, #0x10
+  00171bec:  bl	0x16f638 <__emutls_get_address+0x18100>
+  00171bf0:  bl	0x172bb0 <__emutls_get_address+0x1b678>
+  00171bf4:  bl	0x172cac <__emutls_get_address+0x1b774>
+  00171bf8:  mov	x19, x0
+  00171bfc:  cbnz	x0, 0x171bdc <__emutls_get_address+0x1a6a4>
+  00171c00:  bl	0x174000 <__emutls_get_address+0x1cac8>
+  00171c04:  mov	x19, x0
+  00171c08:  cbnz	x0, 0x171bdc <__emutls_get_address+0x1a6a4>
+  00171c0c:  bl	0x17492c <__emutls_get_address+0x1d3f4>
+  00171c10:  mov	x19, x0
+  00171c14:  cbnz	x0, 0x171bdc <__emutls_get_address+0x1a6a4>
+  00171c18:  bl	0x1752a0 <__emutls_get_address+0x1dd68>
+  00171c1c:  mov	x19, x0
+  00171c20:  cbnz	x0, 0x171bdc <__emutls_get_address+0x1a6a4>
+  00171c24:  bl	0x172ba8 <__emutls_get_address+0x1b670>
+  00171c28:  mov	x19, x0
+  00171c2c:  cbnz	x0, 0x171bdc <__emutls_get_address+0x1a6a4>

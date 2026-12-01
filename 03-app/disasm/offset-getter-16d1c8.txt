@@ -1,0 +1,34 @@
+# range 0x16d1c8 .. 0x16d240  (30 instructions)
+# source: llvm-objdump -d --no-show-raw-insn libpermissionmanager.so (SKRoot Pro 4.2.3)
+# note: addresses are file offsets == vaddr offsets relative to the .so load base
+
+  0016d1c8:  sub	sp, sp, #0x30
+  0016d1cc:  stp	x29, x30, [sp, #0x10]
+  0016d1d0:  stp	x20, x19, [sp, #0x20]
+  0016d1d4:  add	x29, sp, #0x10
+  0016d1d8:  adrp	x20, 0x3ce000 <__cxa_new_handler+0x708>
+  0016d1dc:  mov	x19, x0
+  0016d1e0:  ldr	w8, [x20, #0xa68]
+  0016d1e4:  cbz	w8, 0x16d1f4 <__emutls_get_address+0x15cbc>
+  0016d1e8:  mov	x0, xzr
+  0016d1ec:  str	w8, [x19]
+  0016d1f0:  b	0x16d218 <__emutls_get_address+0x15ce0>
+  0016d1f4:  bl	0x16d930 <__emutls_get_address+0x163f8>
+  0016d1f8:  cbnz	x0, 0x16d218 <__emutls_get_address+0x15ce0>
+  0016d1fc:  ldr	x8, [sp, #0x8]
+  0016d200:  add	x1, sp, #0x4
+  0016d204:  mov	w2, #0x2                // =2
+  0016d208:  strh	wzr, [sp, #0x4]
+  0016d20c:  add	x0, x8, #0x34
+  0016d210:  bl	0x161524 <__emutls_get_address+0x9fec>
+  0016d214:  cbz	x0, 0x16d228 <__emutls_get_address+0x15cf0>
+  0016d218:  ldp	x20, x19, [sp, #0x20]
+  0016d21c:  ldp	x29, x30, [sp, #0x10]
+  0016d220:  add	sp, sp, #0x30
+  0016d224:  ret
+  0016d228:  ldrsh	w8, [sp, #0x4]
+  0016d22c:  str	w8, [x20, #0xa68]
+  0016d230:  b	0x16d1ec <__emutls_get_address+0x15cb4>
+  0016d234:  stp	x29, x30, [sp, #-0x10]!
+  0016d238:  mov	x29, sp
+  0016d23c:  bl	0x1a1000 <__cxa_begin_catch@plt>
